@@ -8,7 +8,8 @@ const LIMIT = 200;
 // Pass 1 shortlist: failure mode -> loop-closing behavior.
 const CANDIDATES: string[] = [
   // false "done" from reading code alone -> rerun + quote output, or flag UNVERIFIED
-  "Never report a fix as done from reading code alone: rerun the exact failing command, quote its output, and if you can't run it, start your reply with UNVERIFIED and say why.",
+  // Pass 2: tightened for criterion 4 (memorable) with a literal, greppable marker for the unverified case.
+  "Never call a fix done from reading code: rerun the failing command and quote its output; if you can't run it, begin with UNVERIFIED: and name what's unchecked.",
   // hallucinated API -> look up the real signature first
   "Before calling a library function you haven't used in this repo, grep its source or docs for the exact signature; if you can't find it, say so instead of guessing.",
   // scope creep -> touch only required lines
